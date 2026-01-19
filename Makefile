@@ -6,11 +6,8 @@
 ##
 
 SRC			= lib/my/my_putchar.c \
-			lib/my/my_putchar_err.c \
-			lib/my/my_putstr.c \
-			lib/my/my_putstr_err.c \
-			lib/my/my_strlen.c \
 			src/error_handling.c \
+			src/free.c \
 			my_top.c
 
 NAME		=	my_top
