@@ -10,6 +10,7 @@
 
 int check_u_flags(all_t *a)
 {
+    hello;
     char *buff = malloc(10000);
     buff = fopen("/etc/passwd", "r");
     if (a->flags->u == NULL)
