@@ -23,6 +23,10 @@
     #include <crypt.h>
     #include <math.h>
 
+    #include <ncurses.h>
+    #include <utmp.h>
+    #define MAX_USERS 64
+
 typedef struct flags_s {
     char *u;
     char *temp_d;
@@ -62,4 +66,12 @@ char *my_strdup(char const *src);
 char *my_strcat(char *dest, char const *src);
 int error_handling(all_t *a, int argc, char **argv);
 void free_all(all_t *a);
+
+int my_getloadavg(double *loadavg, int nelem);
+int get_current_time(int *cur_time);
+double my_get_uptime(double uptime);
+void print_time(double uptime);
+int count_users(void);
+int init_ncurses(void);
+
 #endif /* MY */
