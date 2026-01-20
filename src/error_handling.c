@@ -79,13 +79,19 @@ static int sec_for(int pos, all_t *a)
     return 0;
 }
 
-int error_handling(all_t *a, int argc, char **argv)
+static void init_param(all_t *a, int argc, char **argv)
 {
     a->t = 0;
     a->ac = argc;
     a->av = argv;
+    a->flags->d = -1.0;
     a->flags->check_d = 0.0;
     a->flags->n = 1.0;
+}
+
+int error_handling(all_t *a, int argc, char **argv)
+{
+    init_param(a, argc, argv);
     if (a->ac > 7 || a->ac % 2 == 0) {
         return 84;
     }
