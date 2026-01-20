@@ -17,9 +17,8 @@ SRC			= lib/my/size.c \
 			src/parse.c \
 			src/isfloat.c \
 			src/isnum.c \
-			my_top.c
-
-SRC 	= 	src/my_top.c \
+			my_top.c \
+			src/my_top.c \
 			lib/my_getloadavg.c \
 			lib/get_current_time.c \
 			src/my_get_uptime.c \
