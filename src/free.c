@@ -5,7 +5,7 @@
 ** info_file
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 static int free_flags(all_t *a)
 {
