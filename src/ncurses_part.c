@@ -48,5 +48,6 @@ int init_ncurses(void)
     error = boucle_ncurses(loadavg, cur_time, uptime);
     endwin();
     free(loadavg);
+    free(cur_time);
     return error;
 }
