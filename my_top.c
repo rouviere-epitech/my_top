@@ -19,7 +19,8 @@ int main(int argc, char **argv)
     if (error_handling(&a, argc, argv) == 84) {
         return 84;
     }
-    init_ncurses();
     free_all(&a);
+    if (init_ncurses() != 0)
+        return 84;
     return 0;
 }
