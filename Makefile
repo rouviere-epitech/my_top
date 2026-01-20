@@ -10,6 +10,14 @@ NAME = my_top
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 LDFLAGS = -lncurses
+SRC			= lib/my/size.c \
+			src/error_handling.c \
+			src/free.c \
+			src/tokenizer.c \
+			src/parse.c \
+			src/isfloat.c \
+			src/isnum.c \
+			my_top.c
 
 SRC 	= 	src/my_top.c \
 			lib/my_getloadavg.c \
@@ -38,6 +46,8 @@ fclean:	clean
 	@printf "\033[35mBin is deleted\033[0m\n"
 
 re:	fclean all
+
+debug: $(NAME)
 
 %.o: %.c
 	@printf "\033[32mCompiling $@\033[0m\n"
