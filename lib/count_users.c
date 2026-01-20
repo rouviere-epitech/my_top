@@ -5,7 +5,7 @@
 ** just a main to test
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 int is_user_already_seen(const char users[][UT_NAMESIZE], int user_count,
     const char *username)
