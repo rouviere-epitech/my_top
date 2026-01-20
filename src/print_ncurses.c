@@ -41,6 +41,7 @@ void print_mem_info(void)
     printw("     %.1f free,", mem_info[6] / 1024);
     printw("       %.1f used.", (mem_info[5] - mem_info[6]) / 1024);
     printw("    %.1f avail Mem", mem_info[2] / 1024);
+    free(mem_info);
 }
 
 void print_white_bar(void)
