@@ -5,7 +5,7 @@
 ** info_file
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 int check_u_flags(all_t *a)
 {

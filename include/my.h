@@ -100,6 +100,10 @@ double my_get_uptime(double uptime);
 void print_time(double uptime);
 int count_users(void);
 int init_ncurses(void);
+int my_get_mem_info(double *mem_info);
+void print_mem_info(void);
+void print_header(double *loadavg, int *cur_time, double uptime, int users);
+void get_cpu_info(double *cpu_info);
 int isfloat(char *str);
 int isnum(char *str);
 

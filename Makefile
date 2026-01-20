@@ -1,10 +1,15 @@
-##
-## EPITECH PROJECT, 2025
+#
+## EPITECH PROJECT, 2026
 ## Makefile
 ## File description:
 ## Create a makefile
 ##
 
+NAME = my_top
+
+CC	=	epiclang
+CFLAGS = -W -Wall -Wextra -Iinclude
+LDFLAGS = -lncurses
 SRC			= lib/my/size.c \
 			src/error_handling.c \
 			src/free.c \
@@ -14,30 +19,39 @@ SRC			= lib/my/size.c \
 			src/isnum.c \
 			my_top.c
 
-NAME		=	my_top
-OBJ			=	$(SRC:.c=.o)
-CC			=	epiclang
-DEBUG_FLAG	=	-g3
-CFLAGS		=	-Wall -Wextra
+SRC 	= 	src/my_top.c \
+			lib/my_getloadavg.c \
+			lib/get_current_time.c \
+			src/my_get_uptime.c \
+			lib/print_time.c \
+			lib/count_users.c \
+			src/ncurses_part.c \
+			src/my_mem_get_info.c \
+			src/print_ncurses.c \
+			src/get_cpu_info.c
+
+OBJ = 	$(SRC:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $?
+	$(CC) -o $@ $(OBJ) $(LDFLAGS)
 
-clean:		
+clean:
 	$(RM) $(OBJ)
-	@echo "\033[35m.o file are deleted\033[0m"
+	@printf "\033[35m.o file are deleted\033[0m\n"
 
 fclean:	clean
 	$(RM) $(NAME)
-	@echo "\033[35mBin is deleted\033[0m"
+	@printf "\033[35mBin is deleted\033[0m\n"
 
 re:	fclean all
 
 debug: $(NAME)
 
 %.o: %.c
-	@echo "\033[33mCompiling $@\033[0m"
-	$(CC) -c $(CFLAGS) $? -o $@
-	@echo "\033[32mCompiled $@\n\033[0m"
+	@printf "\033[32mCompiling $@\033[0m\n"
+	$(CC) -c $(CFLAGS) $< -o $@
+	@printf "\033[32mCompiled $@\n\033[0m\n"
+
+.PHONY: all clean fclean re

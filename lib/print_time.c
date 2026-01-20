@@ -5,7 +5,7 @@
 ** just a main to test
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 void print_time(double uptime)
 {

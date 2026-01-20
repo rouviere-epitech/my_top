@@ -5,7 +5,7 @@
 ** just a main to test
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 double my_get_uptime(double uptime)
 {

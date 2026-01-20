@@ -5,7 +5,7 @@
 ** info_file
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 static void free_pwd(all_t *a)
 {

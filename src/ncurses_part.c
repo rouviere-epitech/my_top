@@ -5,22 +5,7 @@
 ** just a main to test
 */
 
-#include "../include/my.h"
-
-void print_header(double *loadavg, int *cur_time, double uptime, int users)
-{
-    printw("top - ");
-    get_current_time(cur_time);
-    printw("%d:%d:%d", cur_time[0], cur_time[1], cur_time[2]);
-    print_time(uptime);
-    if (users == 1)
-        printw(", %d user,", users);
-    else
-        printw(", %d users,", users);
-    printw(" load average: %.2f %.2f %.2f", loadavg[0], loadavg[1], loadavg[2]);
-    move(1, 0);
-    printw("Tasks: ");
-}
+#include "my.h"
 
 int boucle_ncurses(double *loadavg, int *cur_time, double uptime)
 {
@@ -57,6 +42,9 @@ int init_ncurses(void)
         return 84;
     initscr();
     timeout(1000);
+    start_color();
+    use_default_colors();
+    init_pair(1, COLOR_BLACK, 15);
     error = boucle_ncurses(loadavg, cur_time, uptime);
     endwin();
     free(loadavg);

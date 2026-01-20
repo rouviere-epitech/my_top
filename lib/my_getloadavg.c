@@ -5,7 +5,7 @@
 ** just a main to test
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 int my_getloadavg(double *loadavg, int nelem)
 {
