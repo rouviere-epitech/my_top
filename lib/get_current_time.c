@@ -5,7 +5,7 @@
 ** just a main to test
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 int get_current_time(int *cur_time)
 {
