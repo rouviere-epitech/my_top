@@ -5,9 +5,13 @@
 ## Create a makefile
 ##
 
-SRC			= lib/my/my_putchar.c \
+SRC			= lib/my/size.c \
 			src/error_handling.c \
 			src/free.c \
+			src/tokenizer.c \
+			src/parse.c \
+			src/isfloat.c \
+			src/isnum.c \
 			my_top.c
 
 NAME		=	my_top
@@ -30,6 +34,8 @@ fclean:	clean
 	@echo "\033[35mBin is deleted\033[0m"
 
 re:	fclean all
+
+debug: $(NAME)
 
 %.o: %.c
 	@echo "\033[33mCompiling $@\033[0m"
