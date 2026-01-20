@@ -61,11 +61,19 @@ typedef struct flags_s {
     long long n;
 } flags_t;
 
+typedef struct data_s {
+    double *loadavg;
+    int *cur_time;
+    double *cpu_inf;
+    double *mem_info;
+} data_t;
+
 typedef struct all_s {
     int ac;
     char **av;
     flags_t *flags;
     file_t *f;
+    data_t *dat;
     int t;
 } all_t;
 
@@ -74,23 +82,7 @@ typedef struct validator_func_s {
     int (*validator_func)(all_t *a);
 } validator_func_t;
 
-int my_putchar(char c);
-int my_put_nbr(int nb);
-int my_putstr(char const *str);
-int my_strlen(char const *str);
-int error_msg(int argc, char *argv[], struct stat *sb);
-int my_str_to_int(char const *str);
-char **my_realloc_array(char **tptr, unsigned int size, char *new_string);
-char *my_strcpy(char *dest, char const *src);
-char *my_strdup(char const *src);
 int give_size(char *filepath);
-int my_getnbr(char const *str);
-int my_strcmp(char const *s1, char const *s2);
-int give_size(char *filepath);
-char **tokenizer(char *delimit, char *original);
-char *my_strncpy(char *dest, char const *src, int i);
-char *my_strdup(char const *src);
-char *my_strcat(char *dest, char const *src);
 int error_handling(all_t *a, int argc, char **argv);
 void free_all(all_t *a);
 
@@ -99,10 +91,9 @@ int get_current_time(int *cur_time);
 double my_get_uptime(double uptime);
 void print_time(double uptime);
 int count_users(void);
-int init_ncurses(void);
+int init_ncurses(all_t *a);
 int my_get_mem_info(double *mem_info);
-void print_mem_info(void);
-void print_header(double *loadavg, int *cur_time, double uptime, int users);
+void print_header(all_t *a);
 void get_cpu_info(double *cpu_info);
 int isfloat(char *str);
 int isnum(char *str);
