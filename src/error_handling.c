@@ -87,6 +87,7 @@ static void init_param(all_t *a, int argc, char **argv)
     a->flags->d = -1.0;
     a->flags->check_d = 0.0;
     a->flags->n = 1.0;
+
 }
 
 int error_handling(all_t *a, int argc, char **argv)
