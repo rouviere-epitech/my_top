@@ -21,17 +21,42 @@
     #include <unistd.h>
     #include <fcntl.h>
     #include <crypt.h>
+    #include <ctype.h>
     #include <math.h>
 
     #include <ncurses.h>
     #include <utmp.h>
     #define MAX_USERS 64
 
+typedef struct error_handling_s {
+    int pos;
+    int test;
+    char *buff;
+} error_handling_t;
+
+typedef struct group_s {
+    int fd;
+    int size;
+    char *buff;
+} group_t;
+
+typedef struct passwd_s {
+    int fd;
+    int size;
+    char *buff;
+} passwd_t;
+
+typedef struct file_s {
+    passwd_t *pwd;
+    group_t *grp;
+} file_t;
+
 typedef struct flags_s {
     char *u;
     char *temp_d;
     double d;
     double check_d;
+    double check_n;
     char *temp_n;
     long long n;
 } flags_t;
@@ -40,6 +65,8 @@ typedef struct all_s {
     int ac;
     char **av;
     flags_t *flags;
+    file_t *f;
+    int t;
 } all_t;
 
 typedef struct validator_func_s {
@@ -73,5 +100,8 @@ double my_get_uptime(double uptime);
 void print_time(double uptime);
 int count_users(void);
 int init_ncurses(void);
+int isfloat(char *str);
+int isnum(char *str);
 
+void parse_file(all_t *a);
 #endif /* MY */
