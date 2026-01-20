@@ -13,12 +13,10 @@ LDFLAGS = -lncurses
 SRC			= lib/my/size.c \
 			src/error_handling.c \
 			src/free.c \
-			src/tokenizer.c \
 			src/parse.c \
 			src/isfloat.c \
 			src/isnum.c \
 			my_top.c \
-			src/my_top.c \
 			lib/my_getloadavg.c \
 			lib/get_current_time.c \
 			src/my_get_uptime.c \
