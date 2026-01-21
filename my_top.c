@@ -7,6 +7,14 @@
 
 #include "include/my.h"
 
+void free_data(all_t *a)
+{
+    free(a->dat->cpu_inf);
+    free(a->dat->cur_time);
+    free(a->dat->loadavg);
+    free(a->dat->mem_info);
+}
+
 int main(int argc, char **argv)
 {
     all_t a = {0};
@@ -17,10 +25,16 @@ int main(int argc, char **argv)
     a.f->grp = malloc(sizeof(group_t));
     parse_file(&a);
     if (error_handling(&a, argc, argv) == 84) {
+        free_all(&a);
+        free_data(&a);
+        return 84;
+    }
+    if (init_ncurses(&a) != 0) {
+        free_all(&a);
+        free_data(&a);
         return 84;
     }
     free_all(&a);
-    if (init_ncurses() != 0)
-        return 84;
+    free_data(&a);
     return 0;
 }

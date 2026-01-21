@@ -7,47 +7,45 @@
 
 #include "my.h"
 
-void print_cpu_info(void)
+void print_cpu_info(all_t *a)
 {
-    double *cpu_info = malloc(sizeof(double) * 8);
-
-    get_cpu_info(cpu_info);
+    get_cpu_info(a->dat->cpu_inf);
     move(2, 0);
     printw("%%Cpu(s):  ");
-    printw("%.1fus,  ", cpu_info[0]);
-    printw("%.1fsy,  ", cpu_info[1]);
-    printw("%.1fni,  ", cpu_info[2]);
-    printw("%.1fid,  ", cpu_info[3]);
-    printw("%.1fwa,  ", cpu_info[4]);
-    printw("%.1fhi,  ", cpu_info[5]);
-    printw("%.1fsi,  ", cpu_info[6]);
-    printw("%.1fst  ", cpu_info[7]);
-    free(cpu_info);
+    printw("%.1fus,  ", a->dat->cpu_inf[0]);
+    printw("%.1fsy,  ", a->dat->cpu_inf[1]);
+    printw("%.1fni,  ", a->dat->cpu_inf[2]);
+    printw("%.1fid,  ", a->dat->cpu_inf[3]);
+    printw("%.1fwa,  ", a->dat->cpu_inf[4]);
+    printw("%.1fhi,  ", a->dat->cpu_inf[5]);
+    printw("%.1fsi,  ", a->dat->cpu_inf[6]);
+    printw("%.1fst  ", a->dat->cpu_inf[7]);
 }
 
-void print_mem_info(void)
+void print_mem_info(all_t *a)
 {
-    double *mem_info = malloc(sizeof(double) * 8);
-
     move(3, 0);
-    my_get_mem_info(mem_info);
-    printw("MiB Mem :    %.1f total, ", mem_info[0] / 1024);
-    printw("    %.1f free,", mem_info[1] / 1024);
-    printw("    %.1f used,", (mem_info[0] - mem_info[2]) / 1024);
-    printw("    %.1f buff/cache", (mem_info[3] + mem_info[4]
-            + mem_info[7]) / 1024);
+    my_get_mem_info(a->dat->mem_info);
+    printw("MiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1024);
+    printw("    %.1f free,", a->dat->mem_info[1] / 1024);
+    printw("    %.1f used,", (a->dat->mem_info[0] -
+            a->dat->mem_info[2]) / 1024);
+    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
+            + a->dat->mem_info[7]) / 1024);
     move(4, 0);
-    printw("MiB Swap:     %.1f total,", mem_info[5] / 1024);
-    printw("     %.1f free,", mem_info[6] / 1024);
-    printw("       %.1f used.", (mem_info[5] - mem_info[6]) / 1024);
-    printw("    %.1f avail Mem", mem_info[2] / 1024);
-    free(mem_info);
+    printw("MiB Swap:     %.1f total,", a->dat->mem_info[5] / 1024);
+    printw("     %.1f free,", a->dat->mem_info[6] / 1024);
+    printw("       %.1f used.", (a->dat->mem_info[5] -
+            a->dat->mem_info[6]) / 1024);
+    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1024);
 }
 
 void print_white_bar(void)
 {
     int max_x = getmaxx(stdscr);
 
+    move(5, 0);
+    printw("\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t");
     move(6, 0);
     attron(COLOR_PAIR(1));
     clrtoeol();
@@ -56,22 +54,30 @@ void print_white_bar(void)
     mvchgat(6, 0, max_x, A_NORMAL, 1, NULL);
     attroff(COLOR_PAIR(1));
     move(7, 0);
+    printw("\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t");
+    move(25, 0);
 }
 
-void print_header(double *loadavg, int *cur_time, double uptime, int users)
+void print_header(all_t *a)
 {
+    double uptime = 0.0;
+    int users = count_users();
+
+    my_getloadavg(a->dat->loadavg, 3);
     printw("top - ");
-    get_current_time(cur_time);
-    printw("%.2d:%.2d:%.2d", cur_time[0], cur_time[1], cur_time[2]);
+    get_current_time(a->dat->cur_time);
+    printw("%.2d:%.2d:%.2d", a->dat->cur_time[0], a->dat->cur_time[1],
+        a->dat->cur_time[2]);
     print_time(uptime);
     if (users == 1)
         printw(", %d user,", users);
     else
         printw(", %d users,", users);
-    printw(" load average: %.2f %.2f %.2f", loadavg[0], loadavg[1], loadavg[2]);
+    printw(" load average: %.2f %.2f %.2f", a->dat->loadavg[0],
+        a->dat->loadavg[1], a->dat->loadavg[2]);
     move(1, 0);
     printw("Tasks: ");
-    print_cpu_info();
-    print_mem_info();
+    print_cpu_info(a);
+    print_mem_info(a);
     print_white_bar();
 }

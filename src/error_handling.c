@@ -89,6 +89,38 @@ static void init_param(all_t *a, int argc, char **argv)
     a->flags->n = 1.0;
 }
 
+static int check_data(all_t *a)
+{
+    if (!a->dat->cpu_inf)
+        return 84;
+    if (!a->dat->cur_time) {
+        free(a->dat->cpu_inf);
+        return 84;
+    }
+    if (!a->dat->loadavg) {
+        free(a->dat->cpu_inf);
+        free(a->dat->cur_time);
+        return 84;
+    }
+    if (!a->dat->mem_info) {
+        free(a->dat->cpu_inf);
+        free(a->dat->cur_time);
+        free(a->dat->loadavg);
+        return 84;
+    }
+    return 0;
+}
+
+static int init_data(all_t *a)
+{
+    a->dat = malloc(sizeof(data_t));
+    a->dat->loadavg = malloc(sizeof(double) * 3);
+    a->dat->cur_time = malloc(sizeof(double) * 3);
+    a->dat->cpu_inf = malloc(sizeof(double) * 8);
+    a->dat->mem_info = malloc(sizeof(double) * 8);
+    return check_data(a);
+}
+
 int error_handling(all_t *a, int argc, char **argv)
 {
     init_param(a, argc, argv);
@@ -102,5 +134,8 @@ int error_handling(all_t *a, int argc, char **argv)
         return 84;
     if (a->flags->d == -1.0)
         a->flags->d = 3.0;
+    if (init_data(a) != 0) {
+        return 84;
+    }
     return 0;
 }
