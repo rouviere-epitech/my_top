@@ -47,6 +47,7 @@ int check_n_flags(all_t *a)
         return 84;
     if (isnum(a->flags->temp_n) == 84)
         return 84;
+    a->flags->check_n = 1;
     a->flags->n = atoll(a->flags->temp_n);
     return 0;
 }
@@ -86,7 +87,8 @@ static void init_param(all_t *a, int argc, char **argv)
     a->av = argv;
     a->flags->d = -1.0;
     a->flags->check_d = 0.0;
-    a->flags->n = 1.0;
+    a->flags->check_n = 0.0;
+    a->flags->n = 0;
 }
 
 static int check_data(all_t *a)
@@ -130,10 +132,12 @@ int error_handling(all_t *a, int argc, char **argv)
     for (int pos = 1; pos < a->ac; pos += 2)
         if (sec_for(pos, a) == 84)
             return 84;
-    if (a->t != ((a->ac - 1) / 2) || a->flags->check_d < 0.0 || a->flags->n < 1)
+    if (a->t != ((a->ac - 1) / 2) || a->flags->check_d < 0.0)
         return 84;
     if (a->flags->d == -1.0)
         a->flags->d = 3.0;
+    if (a->flags->check_n == 0)
+        a->flags->n = -1;
     if (init_data(a) != 0) {
         return 84;
     }
