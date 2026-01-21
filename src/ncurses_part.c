@@ -17,8 +17,6 @@ int boucle_ncurses(all_t *a)
         erase();
         print_header(a);
         time += a->flags->d + 0.1;
-        move(10, 0);
-        printw("%lf %lf", time, a->flags->d);
         if (time > a->flags->n && a->flags->n != -1)
             break;
         ch = getch();
