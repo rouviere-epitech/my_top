@@ -40,6 +40,14 @@ typedef struct group_s {
     char *buff;
 } group_t;
 
+typedef struct tasks_s {
+    unsigned long long total;
+    unsigned long long working;
+    unsigned long long sleeping;
+    unsigned long long stoped;
+    unsigned long long zombie;
+} tasks_t;
+
 typedef struct passwd_s {
     int fd;
     int size;
@@ -74,6 +82,7 @@ typedef struct all_s {
     flags_t *flags;
     file_t *f;
     data_t *dat;
+    tasks_t *t;
     int t;
 } all_t;
 
