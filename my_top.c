@@ -23,10 +23,9 @@ int main(int argc, char **argv)
     a.f = malloc(sizeof(file_t));
     a.f->pwd = malloc(sizeof(file_t));
     a.f->grp = malloc(sizeof(group_t));
+    a.t = malloc(sizeof(tasks_t));
     parse_file(&a);
     if (error_handling(&a, argc, argv) == 84) {
-        free_all(&a);
-        free_data(&a);
         return 84;
     }
     if (init_ncurses(&a) != 0) {
