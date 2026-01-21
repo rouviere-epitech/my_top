@@ -14,7 +14,7 @@ int boucle_ncurses(all_t *a)
     int time = 0;
 
     while (1) {
-        clear();
+        erase();
         print_header(a);
         time += a->flags->d;
         if (time > a->flags->n)
