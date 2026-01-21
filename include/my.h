@@ -66,6 +66,8 @@ typedef struct data_s {
     int *cur_time;
     double *cpu_inf;
     double *mem_info;
+    int ch;
+    int mode;
 } data_t;
 
 typedef struct all_s {
