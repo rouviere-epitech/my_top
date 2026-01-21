@@ -44,6 +44,8 @@ void print_white_bar(void)
 {
     int max_x = getmaxx(stdscr);
 
+    move(5, 0);
+    printw("\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t");
     move(6, 0);
     attron(COLOR_PAIR(1));
     clrtoeol();
@@ -52,6 +54,8 @@ void print_white_bar(void)
     mvchgat(6, 0, max_x, A_NORMAL, 1, NULL);
     attroff(COLOR_PAIR(1));
     move(7, 0);
+    printw("\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t");
+    move(25, 0);
 }
 
 void print_header(all_t *a)
