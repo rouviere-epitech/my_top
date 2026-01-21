@@ -10,7 +10,7 @@
 int my_get_mem_info(double *mem_info)
 {
     FILE *fd = fopen("/proc/meminfo", "r");
-    int search[8] = {0, 1, 2, 3, 4, 14, 15, 25};
+    int search[8] = {0, 1, 2, 3, 4, 14, 15, 23};
     int pos = 0;
     int indice = 0;
     char buffer[256];
