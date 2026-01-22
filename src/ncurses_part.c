@@ -15,11 +15,11 @@ int boucle_ncurses(all_t *a)
     while (1) {
         erase();
         print_header(a);
-        time += a->flags->d + 0.1;
-        if (time > a->flags->n && a->flags->n != -1)
-            break;
         a->dat->ch = getch();
         if (a->dat->ch == 'q' || a->dat->ch == 'Q')
+            break;
+        time += a->flags->d + 0.1;
+        if (time > a->flags->n && a->flags->n != -1)
             break;
         refresh();
     }
