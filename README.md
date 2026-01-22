@@ -30,13 +30,14 @@ This project focuses on low-level system programming and process management unde
 
 - Language: **C**
 - Operating System: **Linux**
-- Compilation: **gcc**
+- Compilation: **epiclang**
 - System information retrieved from:
   - `/proc/stat`
   - `/proc/meminfo`
   - `/proc/[pid]/`
   - `/proc/uptime/`
   - `/proc/loadavg/`
+  - `/run/user/`
 
 ---
 
