@@ -22,57 +22,13 @@ void print_cpu_info(all_t *a)
     printw("%.1fst  ", a->dat->cpu_inf[7]);
 }
 
-static void print_kib(all_t *a)
-{
-    printw("KiB Mem :    %.0f total, ", a->dat->mem_info[0]);
-    printw("    %.0f free,", a->dat->mem_info[1]);
-    printw("    %.0f used,", (a->dat->mem_info[0] -
-            a->dat->mem_info[2]));
-    printw("    %.0f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]));
-    move(4, 0);
-    printw("KiB Swap:     %.0f total,", a->dat->mem_info[5]);
-    printw("     %.0f free,", a->dat->mem_info[6]);
-    printw("       %.0f used.", (a->dat->mem_info[5] -
-            a->dat->mem_info[6]));
-    printw("    %.0f avail Mem", a->dat->mem_info[2]);
-}
-
-static void print_mib(all_t *a)
-{
-    printw("MiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1024);
-    printw("    %.1f free,", a->dat->mem_info[1] / 1024);
-    printw("    %.1f used,", (a->dat->mem_info[0] -
-            a->dat->mem_info[2]) / 1024);
-    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]) / 1024);
-    move(4, 0);
-    printw("MiB Swap:     %.1f total,", a->dat->mem_info[5] / 1024);
-    printw("     %.1f free,", a->dat->mem_info[6] / 1024);
-    printw("       %.1f used.", (a->dat->mem_info[5] -
-            a->dat->mem_info[6]) / 1024);
-    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1024);
-}
-
-static void print_mem_mode(all_t *a)
-{
-    if (a->dat->mode == 0)
-        print_mib(a);
-    else
-        print_kib(a);
-}
-
 void print_mem_info(all_t *a)
 {
-    int test = 0;
-
     move(3, 0);
     my_get_mem_info(a->dat->mem_info);
-    if (a->dat->ch == 'E' && a->dat->mode == 0) {
-        a->dat->mode = 1;
-        test += 1;
-    }
-    if (a->dat->ch == 'E' && a->dat->mode == 1 && test != 1)
+    if (a->dat->ch == 'E')
+        a->dat->mode += 1;
+    if (a->dat->mode == 6)
         a->dat->mode = 0;
     print_mem_mode(a);
 }
