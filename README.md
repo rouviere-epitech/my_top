@@ -35,6 +35,8 @@ This project focuses on low-level system programming and process management unde
   - `/proc/stat`
   - `/proc/meminfo`
   - `/proc/[pid]/`
+  - `/proc/uptime/`
+  - `/proc/loadavg/`
 
 ---
 
