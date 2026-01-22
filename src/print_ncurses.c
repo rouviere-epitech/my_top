@@ -113,7 +113,7 @@ void print_header(all_t *a)
         a->dat->loadavg[1], a->dat->loadavg[2]);
     move(1, 0);
     printw("Tasks: ");
-    print_cpu_info(a);
     print_mem_info(a);
+    print_cpu_info(a);
     print_white_bar();
 }
