@@ -100,6 +100,7 @@ void print_header(all_t *a);
 void get_cpu_info(double *cpu_info);
 int isfloat(char *str);
 int isnum(char *str);
+void print_mem_mode(all_t *a);
 
 void parse_file(all_t *a);
 #endif /* MY */
