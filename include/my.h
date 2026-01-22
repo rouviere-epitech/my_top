@@ -25,6 +25,7 @@
     #include <math.h>
 
     #include <ncurses.h>
+    #include <dirent.h>
     #include <utmp.h>
     #define MAX_USERS 64
 
