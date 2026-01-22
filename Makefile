@@ -25,10 +25,10 @@ SRC			= lib/my/size.c \
 			src/ncurses_part.c \
 			src/my_mem_get_info.c \
 			src/print_ncurses.c \
-			src/get_cpu_info.c
+			src/get_cpu_info.c \
+			src/all_data_type.c
 
 OBJ = 	$(SRC:.c=.o)
-
 all: $(NAME)
 
 $(NAME): $(OBJ)
