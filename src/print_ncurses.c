@@ -68,7 +68,19 @@ static int display_first_line(int users, all_t *a)
         error += printw(", %d users,", users);
     error += printw(" load average: %.2f, %.2f, %.2f", a->dat->loadavg[0],
         a->dat->loadavg[1], a->dat->loadavg[2]);
+    return error;
+}
+
+static int print_task(all_t *a)
+{
+    int error = 0;
+
     error += mvprintw(1, 0, "Tasks: ");
+    error += printw("%llu total, ", a->task->total);
+    error += printw("%llu running, ", a->task->running);
+    error += printw("%llu sleep, ", a->task->sleeping);
+    error += printw("%llu stopped, ", a->task->stoped);
+    error += printw("%llu zombie ", a->task->zombie);
     return error;
 }
 
@@ -81,6 +93,7 @@ int print_header(all_t *a)
         || get_current_time(a->dat->cur_time) != 0)
         return 84;
     error += display_first_line(users, a);
+    error += print_task(a);
     error += print_mem_info(a);
     error += print_cpu_info(a);
     error += print_white_bar();
