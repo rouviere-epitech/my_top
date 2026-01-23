@@ -26,7 +26,6 @@ int main(int argc, char **argv)
     a.f->grp = malloc(sizeof(group_t));
     a.task = malloc(sizeof(tasks_t));
     parse_file(&a);
-    get_tasks(&a);
     if (error_handling(&a, argc, argv) == 84) {
         return 84;
     }
