@@ -75,6 +75,7 @@ static int print_task(all_t *a)
 {
     int error = 0;
 
+    error += get_tasks(a);
     error += mvprintw(1, 0, "Tasks: ");
     error += printw("%llu total, ", a->task->total);
     error += printw("%llu running, ", a->task->running);
