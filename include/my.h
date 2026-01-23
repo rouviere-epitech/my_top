@@ -22,6 +22,7 @@
     #include <fcntl.h>
     #include <crypt.h>
     #include <ctype.h>
+    #include <dirent.h>
     #include <math.h>
 
     #include <ncurses.h>
@@ -40,6 +41,14 @@ typedef struct group_s {
     int size;
     char *buff;
 } group_t;
+
+typedef struct tasks_s {
+    unsigned long long int total;
+    unsigned long long int running;
+    unsigned long long int sleeping;
+    unsigned long long int stoped;
+    unsigned long long int zombie;
+} tasks_t;
 
 typedef struct passwd_s {
     int fd;
@@ -77,6 +86,7 @@ typedef struct all_s {
     flags_t *flags;
     file_t *f;
     data_t *dat;
+    tasks_t *task;
     int t;
 } all_t;
 
@@ -102,5 +112,6 @@ int isfloat(char *str);
 int isnum(char *str);
 int print_mem_mode(all_t *a);
 
+int get_tasks(all_t *a);
 void parse_file(all_t *a);
 #endif /* MY */
