@@ -48,10 +48,9 @@ static int print_white_bar(void)
     error += mvprintw(5, 0, "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t");
     error += attron(COLOR_PAIR(1));
     error += mvprintw(6, 0, "    PID USER\tPR  NI\tVIRT\tRES\tSHR ");
-    error += printw("S\t%%CPU\t%%MEM\tTIME+ COMMAND");
+    error += printw("S\t%%CPU\t%%MEM\t TIME+\tCOMMAND");
     error += mvchgat(6, 0, max_x, A_NORMAL, 1, NULL);
     error += attroff(COLOR_PAIR(1));
-    error += move(13, 0);
     return error;
 }
 
@@ -85,6 +84,27 @@ static int print_task(all_t *a)
     return error;
 }
 
+static int print_process(void)
+{
+    int error = 0;
+
+    for (int i = 7; i != 37; i++) {
+        error += mvprintw(i, 0, "   %d\t", 1234);
+        error += printw("%s\t", "root");
+        error += printw("%s  ", "12");
+        error += printw("%s\t", "-8");
+        error += printw("%s \t", "7559");
+        error += printw("%s  \t", "456");
+        error += printw("%s ", "643");
+        error += printw("%c \t", 'S');
+        error += printw("%.1f  \t", 35.3);
+        error += printw(" %.1f  ", 7.2);
+        error += printw("%s", "10:22:42");
+        error += printw("  %s", "spotify");
+    }
+    return error;
+}
+
 int print_header(all_t *a)
 {
     int users = count_users();
@@ -98,5 +118,6 @@ int print_header(all_t *a)
     error += print_mem_info(a);
     error += print_cpu_info(a);
     error += print_white_bar();
+    error += print_process();
     return error;
 }
