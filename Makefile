@@ -26,7 +26,6 @@ SRC			= lib/my/size.c \
 			src/my_mem_get_info.c \
 			src/print_ncurses.c \
 			src/get_tasks.c \
-			src/get_cpu_info.c
 			src/get_cpu_info.c \
 			src/all_data_type.c
 
