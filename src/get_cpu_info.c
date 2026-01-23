@@ -23,7 +23,7 @@ static int get_cpu_read(long *read_cpu)
     return fclose(fd);
 }
 
-int free_cpu(long *first_read, long *second_read)
+static int free_cpu(long *first_read, long *second_read)
 {
     if (first_read)
         free(first_read);
