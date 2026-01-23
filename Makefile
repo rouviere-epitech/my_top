@@ -8,7 +8,7 @@
 NAME = my_top
 
 CC	=	epiclang
-CFLAGS = -W -Wall -Wextra -Iinclude -g3
+CFLAGS = -W -Wall -Wextra -Iinclude
 LDFLAGS = -lncurses
 SRC			= lib/my/size.c \
 			src/error_handling.c \
@@ -27,9 +27,10 @@ SRC			= lib/my/size.c \
 			src/print_ncurses.c \
 			src/get_tasks.c \
 			src/get_cpu_info.c
+			src/get_cpu_info.c \
+			src/all_data_type.c
 
 OBJ = 	$(SRC:.c=.o)
-
 all: $(NAME)
 
 $(NAME): $(OBJ)

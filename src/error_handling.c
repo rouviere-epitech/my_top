@@ -120,6 +120,8 @@ static int init_data(all_t *a)
     a->dat->cur_time = malloc(sizeof(double) * 3);
     a->dat->cpu_inf = malloc(sizeof(double) * 8);
     a->dat->mem_info = malloc(sizeof(double) * 8);
+    a->dat->ch = 0;
+    a->dat->mode = 0;
     return check_data(a);
 }
 

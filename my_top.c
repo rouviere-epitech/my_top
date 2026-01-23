@@ -13,6 +13,7 @@ void free_data(all_t *a)
     free(a->dat->cur_time);
     free(a->dat->loadavg);
     free(a->dat->mem_info);
+    free(a->dat);
 }
 
 int main(int argc, char **argv)
