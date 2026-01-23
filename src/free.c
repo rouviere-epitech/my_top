@@ -21,7 +21,7 @@ static void free_grp(all_t *a)
 
 static void free_task(all_t *a)
 {
-    free(a->t);
+    free(a->task);
 }
 
 static void free_files(all_t *a)
