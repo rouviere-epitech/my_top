@@ -10,7 +10,7 @@
 int boucle_ncurses(all_t *a)
 {
     int error = 0;
-    double time = 0;
+    double time = a->flags->d;
 
     while (1) {
         error += erase();
@@ -20,8 +20,8 @@ int boucle_ncurses(all_t *a)
         a->dat->ch = getch();
         if (a->dat->ch == 'q' || a->dat->ch == 'Q')
             break;
-        time += a->flags->d + 0.1;
-        if (time > a->flags->n && a->flags->n != -1)
+        time += a->flags->d;
+        if (time >= a->flags->n * a->flags->d && a->flags->n != -1)
             break;
         error += refresh();
     }
