@@ -91,16 +91,16 @@ void free_all(all_t *a);
 
 int my_getloadavg(double *loadavg, int nelem);
 int get_current_time(int *cur_time);
-double my_get_uptime(double uptime);
-void print_time(double uptime);
+double my_get_uptime(void);
+int print_time(void);
 int count_users(void);
 int init_ncurses(all_t *a);
 int my_get_mem_info(double *mem_info);
-void print_header(all_t *a);
-void get_cpu_info(double *cpu_info);
+int print_header(all_t *a);
+int get_cpu_info(double *cpu_info);
 int isfloat(char *str);
 int isnum(char *str);
-void print_mem_mode(all_t *a);
+int print_mem_mode(all_t *a);
 
 void parse_file(all_t *a);
 #endif /* MY */

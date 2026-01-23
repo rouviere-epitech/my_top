@@ -7,126 +7,144 @@
 
 #include "my.h"
 
-static void print_kib(all_t *a)
+static int print_kib(all_t *a)
 {
-    printw("KiB Mem :    %.0f total, ", a->dat->mem_info[0]);
-    printw("    %.0f free,", a->dat->mem_info[1]);
-    printw("    %.0f used,", (a->dat->mem_info[0] -
+    int error = 0;
+
+    error += mvprintw(3, 0, "KiB Mem :    %.0f total, ", a->dat->mem_info[0]);
+    error += printw("    %.0f free,", a->dat->mem_info[1]);
+    error += printw("    %.0f used,", (a->dat->mem_info[0] -
             a->dat->mem_info[2]));
-    printw("    %.0f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]));
-    move(4, 0);
-    printw("KiB Swap:     %.0f total,", a->dat->mem_info[5]);
-    printw("     %.0f free,", a->dat->mem_info[6]);
-    printw("       %.0f used.", (a->dat->mem_info[5] -
+    error += printw("    %.0f buff/cache", (a->dat->mem_info[3]
+            + a->dat->mem_info[4] + a->dat->mem_info[7]));
+    error += mvprintw(4, 0, "KiB Swap:     %.0f total,", a->dat->mem_info[5]);
+    error += printw("     %.0f free,", a->dat->mem_info[6]);
+    error += printw("       %.0f used.", (a->dat->mem_info[5] -
             a->dat->mem_info[6]));
-    printw("    %.0f avail Mem", a->dat->mem_info[2]);
+    error += printw("    %.0f avail Mem", a->dat->mem_info[2]);
+    return error;
 }
 
-static void print_mib(all_t *a)
+static int print_mib(all_t *a)
 {
-    printw("MiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1024);
-    printw("    %.1f free,", a->dat->mem_info[1] / 1024);
-    printw("    %.1f used,", (a->dat->mem_info[0] -
+    int error = 0;
+
+    error += mvprintw(3, 0, "MiB Mem :    %.1f total, ", a->dat->mem_info[0]
+        / 1024);
+    error += printw("    %.1f free,", a->dat->mem_info[1] / 1024);
+    error += printw("    %.1f used,", (a->dat->mem_info[0] -
             a->dat->mem_info[2]) / 1024);
-    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]) / 1024);
-    move(4, 0);
-    printw("MiB Swap:     %.1f total,", a->dat->mem_info[5] / 1024);
-    printw("     %.1f free,", a->dat->mem_info[6] / 1024);
-    printw("       %.1f used.", (a->dat->mem_info[5] -
+    error += printw("    %.1f buff/cache", (a->dat->mem_info[3]
+            + a->dat->mem_info[4] + a->dat->mem_info[7]) / 1024);
+    error += mvprintw(4, 0, "MiB Swap:     %.1f total,",
+        a->dat->mem_info[5] / 1024);
+    error += printw("     %.1f free,", a->dat->mem_info[6] / 1024);
+    error += printw("       %.1f used.", (a->dat->mem_info[5] -
             a->dat->mem_info[6]) / 1024);
-    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1024);
+    error += printw("    %.1f avail Mem", a->dat->mem_info[2] / 1024);
+    return error;
 }
 
-static void print_gib(all_t *a)
+static int print_gib(all_t *a)
 {
-    printw("GiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1048576);
-    printw("    %.1f free,", a->dat->mem_info[1] / 1048576);
-    printw("    %.1f used,", (a->dat->mem_info[0] -
+    int error = 0;
+
+    error += mvprintw(3, 0, "GiB Mem :    %.1f total, ", a->dat->mem_info[0]
+        / 1048576);
+    error += printw("    %.1f free,", a->dat->mem_info[1] / 1048576);
+    error += printw("    %.1f used,", (a->dat->mem_info[0] -
             a->dat->mem_info[2]) / 1048576);
-    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]) / 1048576);
-    move(4, 0);
-    printw("GiB Swap:     %.1f total,", a->dat->mem_info[5] / 1048576);
-    printw("     %.1f free,", a->dat->mem_info[6] / 1048576);
-    printw("       %.1f used.", (a->dat->mem_info[5] -
+    error += printw("    %.1f buff/cache", (a->dat->mem_info[3] +
+            a->dat->mem_info[4] + a->dat->mem_info[7]) / 1048576);
+    error += mvprintw(4, 0, "GiB Swap:     %.1f total,", a->dat->mem_info[5]
+        / 1048576);
+    error += printw("     %.1f free,", a->dat->mem_info[6] / 1048576);
+    error += printw("       %.1f used.", (a->dat->mem_info[5] -
             a->dat->mem_info[6]) / 1048576);
-    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1048576);
+    error += printw("    %.1f avail Mem", a->dat->mem_info[2] / 1048576);
+    return error;
 }
 
-static void print_tib(all_t *a)
+static int print_tib(all_t *a)
 {
-    printw("TiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1073741824);
-    printw("    %.1f free,", a->dat->mem_info[1] / 1073741824);
-    printw("    %.1f used,", (a->dat->mem_info[0] -
+    int error = 0;
+
+    error += mvprintw(3, 0, "TiB Mem :    %.1f total, ", a->dat->mem_info[0]
+        / 1073741824);
+    error += printw("    %.1f free,", a->dat->mem_info[1] / 1073741824);
+    error += printw("    %.1f used,", (a->dat->mem_info[0] -
             a->dat->mem_info[2]) / 1073741824);
-    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]) / 1073741824);
-    move(4, 0);
-    printw("TiB Swap:     %.1f total,", a->dat->mem_info[5] / 1073741824);
-    printw("     %.1f free,", a->dat->mem_info[6] / 1073741824);
-    printw("       %.1f used.", (a->dat->mem_info[5] -
+    error += printw("    %.1f buff/cache", (a->dat->mem_info[3] +
+            a->dat->mem_info[4] + a->dat->mem_info[7]) / 1073741824);
+    error += mvprintw(4, 0, "TiB Swap:     %.1f total,", a->dat->mem_info[5]
+        / 1073741824);
+    error += printw("     %.1f free,", a->dat->mem_info[6] / 1073741824);
+    error += printw("       %.1f used.", (a->dat->mem_info[5] -
             a->dat->mem_info[6]) / 1073741824);
-    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1073741824);
+    error += printw("    %.1f avail Mem", a->dat->mem_info[2] / 1073741824);
+    return error;
 }
 
-static void print_pib(all_t *a)
+static int print_pib(all_t *a)
 {
-    printw("PiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1073741824
-        / 1024);
-    printw("    %.1f free,", a->dat->mem_info[1] / 1073741824 / 1024);
-    printw("    %.1f used,", (a->dat->mem_info[0] -
+    int error = 0;
+
+    error += mvprintw(3, 0, "PiB Mem :    %.1f total, ", a->dat->mem_info[0]
+        / 1073741824 / 1024);
+    error += printw("    %.1f free,", a->dat->mem_info[1] / 1073741824 / 1024);
+    error += printw("    %.1f used,", (a->dat->mem_info[0] -
             a->dat->mem_info[2]) / 1073741824 / 1024);
-    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]) / 1073741824 / 1024);
-    move(4, 0);
-    printw("PiB Swap:     %.1f total,", a->dat->mem_info[5] / 1073741824
+    error += printw("    %.1f buff/cache", (a->dat->mem_info[3] +
+            a->dat->mem_info[4] + a->dat->mem_info[7]) / 1073741824 / 1024);
+    error += mvprintw(4, 0, "PiB Swap:     %.1f total,", a->dat->mem_info[5]
+        / 1073741824 / 1024);
+    error += printw("     %.1f free,", a->dat->mem_info[6] / 1073741824
         / 1024);
-    printw("     %.1f free,", a->dat->mem_info[6] / 1073741824 / 1024);
-    printw("       %.1f used.", (a->dat->mem_info[5] -
+    error += printw("       %.1f used.", (a->dat->mem_info[5] -
             a->dat->mem_info[6]) / 1073741824 / 1024);
-    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1073741824 / 1024);
+    error += printw("    %.1f avail Mem", a->dat->mem_info[2] / 1073741824
+        / 1024);
+    return error;
 }
 
-static void print_eib(all_t *a)
+static int print_eib(all_t *a)
 {
-    printw("EiB Mem :    %.1f total, ", a->dat->mem_info[0] / 1073741824
+    int error = 0;
+
+    error += mvprintw(3, 0, "EiB Mem :    %.1f total, ", a->dat->mem_info[0]
+        / 1073741824 / 1048576);
+    error += printw("    %.1f free,", a->dat->mem_info[1] / 1073741824
         / 1048576);
-    printw("    %.1f free,", a->dat->mem_info[1] / 1073741824 / 1048576);
-    printw("    %.1f used,", (a->dat->mem_info[0] -
+    error += printw("    %.1f used,", (a->dat->mem_info[0] -
             a->dat->mem_info[2]) / 1073741824 / 1048576);
-    printw("    %.1f buff/cache", (a->dat->mem_info[3] + a->dat->mem_info[4]
-            + a->dat->mem_info[7]) / 1073741824 / 1048576);
-    move(4, 0);
-    printw("EiB Swap:     %.1f total,", a->dat->mem_info[5] / 1073741824
+    error += printw("    %.1f buff/cache", (a->dat->mem_info[3] +
+            a->dat->mem_info[4] + a->dat->mem_info[7]) / 1073741824 / 1048576);
+    error += mvprintw(4, 0, "EiB Swap:     %.1f total,", a->dat->mem_info[5]
+        / 1073741824 / 1048576);
+    error += printw("     %.1f free,", a->dat->mem_info[6] / 1073741824
         / 1048576);
-    printw("     %.1f free,", a->dat->mem_info[6] / 1073741824 / 1048576);
-    printw("       %.1f used.", (a->dat->mem_info[5] -
+    error += printw("       %.1f used.", (a->dat->mem_info[5] -
             a->dat->mem_info[6]) / 1073741824 / 1024);
-    printw("    %.1f avail Mem", a->dat->mem_info[2] / 1073741824 / 1048576);
+    error += printw("    %.1f avail Mem", a->dat->mem_info[2] / 1073741824
+        / 1048576);
+    return error;
 }
 
-void print_mem_mode(all_t *a)
+int print_mem_mode(all_t *a)
 {
     switch (a->dat->mode) {
         case 0 :
-            print_mib(a);
-            break;
+            return print_mib(a);
         case 1 :
-            print_gib(a);
-            break;
+            return print_gib(a);
         case 2 :
-            print_tib(a);
-            break;
+            return print_tib(a);
         case 3 :
-            print_pib(a);
-            break;
+            return print_pib(a);
         case 4 :
-            print_eib(a);
-            break;
+            return print_eib(a);
         case 5 :
-            print_kib(a);
-            break;
+            return print_kib(a);
     }
+    return 0;
 }

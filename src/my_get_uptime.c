@@ -7,10 +7,11 @@
 
 #include "my.h"
 
-double my_get_uptime(double uptime)
+double my_get_uptime()
 {
     FILE *fd = fopen("/proc/uptime", "r");
     int read;
+    double uptime = 0;
 
     if (!fd)
         return 84;
