@@ -13,15 +13,17 @@ int boucle_ncurses(all_t *a)
     double time = 0;
 
     while (1) {
-        erase();
-        print_header(a);
+        error += erase();
+        if (error != 0)
+            break;
+        error += print_header(a);
         a->dat->ch = getch();
         if (a->dat->ch == 'q' || a->dat->ch == 'Q')
             break;
         time += a->flags->d + 0.1;
         if (time > a->flags->n && a->flags->n != -1)
             break;
-        refresh();
+        error += refresh();
     }
     return error;
 }
@@ -29,13 +31,17 @@ int boucle_ncurses(all_t *a)
 int init_ncurses(all_t *a)
 {
     int error = 0;
+    WINDOW *w = initscr();
 
-    initscr();
+    if (!w)
+        return 84;
     timeout(a->flags->d * 1000);
-    start_color();
-    use_default_colors();
-    init_pair(1, COLOR_BLACK, 15);
-    error = boucle_ncurses(a);
-    endwin();
+    if (start_color() != 0 || use_default_colors() != 0
+        || init_pair(1, COLOR_BLACK, 15)) {
+        error += endwin();
+        return error;
+    }
+    error += boucle_ncurses(a);
+    error += endwin();
     return error;
 }
