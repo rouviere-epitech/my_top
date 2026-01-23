@@ -44,6 +44,8 @@ int status(all_t *a, char *dir)
             fclose(fd);
             return 84;
         }
+        if (y == 1 && strncmp(buff, "Umask:", 6) != 0)
+            break;
     }
     check_char(a, buff);
     fclose(fd);
